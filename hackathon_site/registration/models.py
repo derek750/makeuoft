@@ -316,7 +316,6 @@ class Application(models.Model):
         null=False,
         default="",
         help_text="If you've been to prior hackathon(s), please indicate the hackathon name, your project name and any prizes you won.",
-        max_length=1000,
     )
     what_past_experience = models.TextField(
         null=False,
@@ -344,19 +343,16 @@ class Application(models.Model):
         null=False,
         default="",
         help_text="What is one problem in your community or everyday life that you would like to solve through technology?",
-        max_length=1000,
     )
     proud_project = models.TextField(
         null=False,
         default="",
         help_text="Tell us a project that you have made in the past (technical or non-technical) that you are most proud of? What aspect of that project stood out to you?",
-        max_length=1000,
     )
     deadline_plan = models.TextField(
         null=False,
         default="",
         help_text="It’s 11 PM, and you have a project due at 11 AM tomorrow. Would you choose to stay up late or wake up early to finish it, and what would your plan be?",
-        max_length=1000,
     )
     discovery_method = models.TextField(
         null=False,

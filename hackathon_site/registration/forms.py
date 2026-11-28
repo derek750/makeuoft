@@ -13,6 +13,21 @@ from registration.models import Application, Team, User
 from registration.widgets import MaterialFileInput
 from review.models import Review
 
+MAX_WRITTEN_RESPONSE_WORDS = 250
+WRITTEN_RESPONSE_FIELDS = (
+    "past_hackathon_info",
+    "community_problem",
+    "proud_project",
+    "deadline_plan",
+)
+
+
+def validate_written_response_length(value):
+    if len(value.split()) > MAX_WRITTEN_RESPONSE_WORDS:
+        raise forms.ValidationError(
+            _("Please use no more than 250 words."), code="too_many_words"
+        )
+
 
 class SignUpForm(UserCreationForm):
     """
@@ -183,28 +198,28 @@ class ApplicationForm(forms.ModelForm):
                 attrs={
                     "class": "materialize-textarea",
                     "placeholder": "Insert past hackathon description here...",
-                    "data-length": 1000,
+                    "data-max-words": MAX_WRITTEN_RESPONSE_WORDS,
                 }
             ),
             "community_problem": forms.Textarea(
                 attrs={
                     "class": "materialize-textarea",
                     "placeholder": "I would use technology to solve...",
-                    "data-length": 1000,
+                    "data-max-words": MAX_WRITTEN_RESPONSE_WORDS,
                 }
             ),
             "proud_project": forms.Textarea(
                 attrs={
                     "class": "materialize-textarea",
                     "placeholder": "One project I was especially proud of was...",
-                    "data-length": 1000,
+                    "data-max-words": MAX_WRITTEN_RESPONSE_WORDS,
                 }
             ),
             "deadline_plan": forms.Textarea(
                 attrs={
                     "class": "materialize-textarea",
                     "placeholder": "My plan would be...",
-                    "data-length": 1000,
+                    "data-max-words": MAX_WRITTEN_RESPONSE_WORDS,
                 }
             ),
             "phone_number": forms.TextInput(attrs={"placeholder": "+1 (123) 456-7890"}),
@@ -217,6 +232,8 @@ class ApplicationForm(forms.ModelForm):
         self.label_suffix = ""
         self.fields["conduct_agree"].required = True
         self.fields["logistics_agree"].required = True
+        for field_name in WRITTEN_RESPONSE_FIELDS:
+            self.fields[field_name].validators.append(validate_written_response_length)
 
     def clean(self):
         if not is_registration_open():
