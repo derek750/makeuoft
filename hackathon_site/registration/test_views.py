@@ -81,6 +81,12 @@ class SignUpClosedViewTestCase(TestCase):
     def setUp(self):
         self.view = reverse("registration:signup_closed")
 
+    @override_settings(REGISTRATION_OPEN_DATE=None)
+    def test_opening_date_not_announced(self):
+        response = self.client.get(self.view)
+        self.assertContains(response, "Applications have not opened yet")
+        self.assertContains(response, "will be announced soon")
+
     @override_settings(
         REGISTRATION_OPEN_DATE=datetime(2020, 1, 2, tzinfo=settings.TZ_INFO)
     )
